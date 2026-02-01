@@ -1,73 +1,66 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@include file="head.jsp" %>
-<body>
-<div class="container">
-    <form class="form-horizontal" method="post">
-        <fieldset>
+<%@ page contentType="text/html;charset=UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@include file="head.jsp"%>
 
-            <!-- Form Name -->
-            <legend>Edit user:</legend>
+<form class="form-horizontal" method="post" action="${pageContext.request.contextPath}/edit-user">
 
-            <!-- Text input-->
-            <div class="form-group">
-                <label class="col-md-4 control-label" for="login">Login</label>
-                <div class="col-md-4">
-                    <input
-                            id="login"
-                            name="login"
-                            type="text"
-                            value="${requestScope.user.login}"
-                            placeholder="your login"
-                            class="form-control input-md"
-                            required="">
-                    <span class="help-block">min 3 symbols</span>
-                </div>
+    <input type="hidden" name="id" value="${user.id}">
+
+    <fieldset>
+        <legend>Edit user: ${user.login}</legend>
+
+
+        <div class="form-group">
+            <label class="col-md-4 control-label" for="login">Login</label>
+            <div class="col-md-4">
+                <input id="login" name="login" type="text" class="form-control input-md"
+                       value="${user.login}" required>
             </div>
+        </div>
 
-            <!-- Password input-->
-            <div class="form-group">
-                <label class="col-md-4 control-label" for="password">Password</label>
-                <div class="col-md-4">
-                    <input id="password"
-                           name="password"
-                           type="password"
-                           value="${requestScope.user.password}"
-                           placeholder="your password"
-                           class="form-control input-md"
-                           required="">
-                    <span class="help-block">min 8 symb</span>
-                </div>
+
+        <div class="form-group">
+            <label class="col-md-4 control-label" for="password">Password</label>
+            <div class="col-md-4">
+                <input id="password" name="password" type="text" class="form-control input-md"
+                       value="${user.password}" required>
             </div>
+        </div>
 
 
-            <!-- Select Basic -->
-            <div class="form-group">
-                <label class="col-md-4 control-label" for="role">Role</label>
-                <div class="col-md-4">
-                    <select id="role" name="role" class="form-control">
-                        <c:forEach var="role" items="${applicationScope.roles}">
-                            <option value="${role}" ${role==requestScope.user.role?"selected":""}>${role}</option>
-                        </c:forEach>
-                    </select>
-                </div>
+        <div class="form-group">
+            <label class="col-md-4 control-label" for="role">Role</label>
+            <div class="col-md-4">
+                <select id="role" name="role" class="form-control">
+                    <c:forEach var="role" items="${applicationScope.roles}">
+                        <option value="${role}" ${role == user.role ? 'selected' : ''}>${role}</option>
+                    </c:forEach>
+                </select>
             </div>
+        </div>
 
-            <!-- Button (Double) -->
-            <div class="form-group">
-                <label class="col-md-4 control-label" for="create">Operation</label>
-                <div class="col-md-8">
-                    <c:if test="${requestScope.user==null}">
-                        <button id="create" name="create" class="btn btn-success">Create</button>
-                    </c:if>
-                    <c:if test="${requestScope.user!=null}">
-                        <button id="update" name="update" class="btn btn-primary">Update</button>
-                    </c:if>
 
-                </div>
+        <div class="form-group">
+            <label class="col-md-4 control-label"></label>
+            <div class="col-md-8">
+
+                <button type="submit" name="update" value="true" class="btn btn-primary">Update</button>
+
+                <button type="submit" name="delete" value="true"
+                        onclick="return confirm('Вы уверены, что хотите удалить пользователя?')"
+                        class="btn btn-danger">Delete</button>
             </div>
+        </div>
 
-        </fieldset>
-    </form>
-</div>
-</body>
+    </fieldset>
 
+    <div class="col-md-8">
+        <a href="${pageContext.request.contextPath}/user-list"
+           class="btn btn-info" role="button">Return to list users</a>
+    </div>
+</form>
+
+
+<c:if test="${not empty error}">
+    <div class="alert alert-danger">${error}</div>
+</c:if>
